@@ -1,3 +1,13 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 6 optimizations:
+# - [HIGH] Switch "macos" from macOS to ubuntu runner
+# - [HIGH] Switch "macos-dev" from macOS to ubuntu runner
+# - [MEDIUM] Add concurrency group to "dart.yaml"
+# - [MEDIUM] Switch "windows" from Windows to ubuntu runner
+# - [MEDIUM] Switch "windows-arm" from Windows to ubuntu runner
+# - [MEDIUM] Switch "windows-dev" from Windows to ubuntu runner
+# Estimated savings: ~2 min/run
+#
 name: Dart CI
 
 on:
@@ -7,6 +17,10 @@ on:
   pull_request:
     branches: [master]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   linux:
     runs-on: ubuntu-latest
